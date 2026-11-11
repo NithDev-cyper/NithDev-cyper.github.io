@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Nith-Computer_store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+        }
+
+        .header {
+            text-align: center;
+            background-color: #f1f1f1;
+            padding: 10px;
+        }
+        .header img {
+            width: 100%;
+        }
+        .nav {
+            background-color: green;
+            text-align: center;
+            padding: 10px 0;
+        }
+        .nav a {
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .nav a:hover {
+            background-color: #fff;
+            color: green;
+        }
+        .banner {
+            text-align: center;
+            background-color: #f1f1f1;
+            padding: 20px;
+        }
+        .banner img {
+            width: 100%;
+            max-height: 300px;
+        }
+        .special-product {
+            margin: 20px 0;
+        }
+        .special-product img {
+            display: block;
+            margin: auto;
+        }
+     
+        .product-grid table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .product-grid th, .product-grid td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .product-grid th {
+            background-color: #f4f4f4;
+            color: black;
+        }
+        .product-grid td img {
+            width: 150px;
+        }
+        .promotion-price {
+            color: red;
+            text-decoration: line-through;
+        }
+        .current-price {
+            color: #2d6ccf;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+  
+    <div class="header">
+       <video autoplay muted loop width="100%" height="auto">
+        <source src="video/laptop.mp4" type="video/mp4">
+       </video>
+    </div>
+
+    <div class="nav">
+        <a href="#">Home</a>
+        <a href="#">New Laptop</a>
+        <a href="#">New Desktop</a>
+        <a href="#">Accessories</a>
+        <a href="#">Contact Us</a>
+    </div>
+
+
+    <div class="banner">
+        <img src="img/S65.jpg" alt="MSI Stealth Banner">
+    </div>
+
+
+    <div class="special-product">
+        <img src="img/sp.gif" alt="Special Product Banner">
+    </div>
+
+    <div class="product-grid">
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Details</th>
+            </tr>
+            <tr>
+                <td>
+                    <img src="img/MSI-Titan-18-HX-3-330x409.jpg" alt="MSI TITAN 18HX">
+                    <br>MSI TITAN 18" A14VI-093KH
+                </td>
+                <td>
+                    <p>Intel i9-14900HX Processor 24Core,32Thread, 1.6GHz up to 5.8GHz</p>
+                    <p>RAM: 128GB DDR5 32GB*4</p>
+                    <p>M.2: 4TB M2 PCIE 2TB*2</p>
+                    <p>GPU: NVIDIA® GeForce® RTX 4090  16GB GDDR6</p>
+                    <p>DISPLAY: 18"UHD+ ( 3840 x 2400), 120Hz,100%DCI-P3 IPS-Level</p>
+                    <p>WIFI: Wi-Fi 7 + Bluetooth 5.3</p>
+                    <p>Warranty:  <br>  2year hardware  
+                                <br>
+                                        1year  for screen, keyboard & battery</p>
+                    <p>Price: <span class="promotion-price">$5,699</span> <span class="current-price">$4,249</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <img src="img/GX650PY-Black-330x409.jpg" alt="ASUS FX503VM">
+                    <br>ASUS ROG Zephyrus Duo 16" GX650PY
+                </td>
+                <td>
+                    <span style="background-color: rgb(255, 255, 0);"> 
+                        FREE :&nbsp;<span style="color: inherit; font-family: inherit;">
+                            ( BAG+ MOUSE+HEADSET GAMING ),FLASH 64GB, MOUSE PAD,&nbsp;</span>BUNDLE&nbsp;GIFT</span>
+                            <p>AMD Ryzen™ 9 7945HX Mobile Processor 
+                            (16-core/32-thread, 64MB L3 cache, up to 5.4 GHz max boost)
+                                                                                        </p>
+                            <p>RAM: 32GB DDR5</p>
+                            <p>M.2: 2TB M2 PCIE</p>
+                            <p>GPU: NVIDIA® GeForce® RTX 4090  16GB GDDR6</p>
+                            <p>DISPLAY: 16"QHD ( 2560 x 1600) 2K 240Hz </p>
+                            <p>WIFI: Wi-Fi 6E + Bluetooth 5.3</p>
+                            <p>Warranty:  <br>  2year hardware  
+                                        <br>
+                                                1year  for screen, keyboard & battery</p>
+                    <p>Price: <span class="promotion-price">$4,399</span> <span class="current-price">$3,399</span></p>
+                </td>
+            </tr>
+                <td>
+                    <img src="img/Dell-Alienware-m15-R7-330x409.jpg" alt="">
+                    <br>Dell Alienware M15 R7
+                </td>
+                <td>
+                    <p>12th Gen Intel® Core™ i7-12700H (24 MB cache, 14 cores, 20 threads, up to 4.70 GHz Turbo)</p>
+                    <p>RAM: 32GB DDR5 </p>
+                    <p>M.2: 1TB M2 PCIE </p>
+                    <p>GPU:  NVIDIA® GeForce® RTX3070Ti 8GB GDDR6  </p>
+                    <p>DISPLAY:  15.6"FHD ( 1920 x 1080) 360Hz Non Touch</p>
+                    <p>WIFI: Wi-Fi + Bluetooth 5</p>
+                    <p>Warranty:  <br>  1year hardware   <br>
+                        6month  for screen, keyboard & battery</p>
+                        <p>Price: <span class="promotion-price">$2,999</span> <span class="current-price">$2,429</span></p>
+                </td>
+            </tr>
+            <td>
+                <img src="img/AERO-16-KES-3-330x409.jpg" alt="">
+                <br>AERO 16 KE5
+            </td>
+            <td>
+                <p>12th Gen Intel® Core™ i7-12700H (24 MB cache, 14 cores, 20 threads, up to 4.70 GHz Turbo)</p>
+                <p>RAM: 16GB DDR5 </p>
+                <p>M.2: 1TB M2 PCIE </p>
+                <p>GPU:  NVIDIA® GeForce® RTX 3060  6GB GDDR6  </p>
+                <p>DISPLAY: 16"UHD (3840 x 2160) 4K AMOLED Display, 100% DCI-P3</p>
+                <p>WIFI: Wi-Fi6 + Bluetooth 5.2</p>
+                <p>Warranty:  <br>  1year hardware   <br>
+                    6month  for screen, keyboard & battery</p>
+            </td>
+        </tr>
+        <td>
+            <img src="img/Razer Blade 14-330x409.jpg" alt="">
+            <br>Razer Blade 14
+        </td>
+        <td>
+            <p>AMD® Ryzen™9 5900HX Processor (Cores8,Threads16,3.3GHz Up to 4.6GHz)</p>
+            <p>RAM: 16GB DDR4 </p>
+            <p>M.2: 1TB M2 PCIE </p>
+            <p>GPU:  NVIDIA® GeForce® RTX 3060  6GB GDDR6  </p>
+            <p>DISPLAY: 14"Full HD (1920x1080) IPS-level panel 144Hz</p>
+            <p>WIFI: Wi-Fi6 + Bluetooth 5.0</p>
+            <p>Warranty:  <br>  1year hardware   <br>
+                (No warranty for screen, battery, keyboard, fan & speaker, adapter)</p>
+        </td>
+    </tr>
+    <td>
+        <img src="img/Mac-Air-M3-Grey-330x409.jpg" alt="">
+        <br>MacBook Air 13
+    </td>
+    <td>
+        <p>Apple M3 Chip 8-Core CPU, 10-Core GPU, and 16-Core Neural Engine</p>
+        <p>RAM: 16GB Unified Memory </p>
+        <p>M.2: 512GB SSD </p>
+        <p>DISPLAY: 13.6'' Retina True Tone</p>
+        <p>WIFI: Wi-Fi + Bluetooth </p>
+        <p>Warranty:  <br>  1year hardware   <br>
+            (No warranty for screen, battery, keyboard, fan & speaker, adapter)</p>
+    </td>
+</tr>
+</tr>
+<td>
+    <img src="img/Imac-M3-Silver-330x409.jpg" alt="">
+    <br>iMac 24
+</td>
+<td>
+    <p>Apple M3 chip 8-Core CPU,8-core GPU, and 16-core Neural Engine</p>
+    <p>RAM: 16GB Unified Memory </p>
+    <p>M.2: 512GB SSD </p>
+    <p>DISPLAY: 24" ( 4480 x 2520 )  Retina</p>
+    <p>WIFI: Wi-Fi + Bluetooth </p>
+    <p>Warranty:  <br>  1year hardware   <br>
+        (No warranty for screen, battery, keyboard, fan & speaker, adapter)</p>
+</td>
+</tr>
+</tr>
+<td>
+    <img src="img/1660.jpg" alt="">
+    <br>Desktop Gaming / Design ( i5 12400F / Ram 16GB / M.2 PCIe 1TB / GTX1650 4GB )
+</td>
+<td>
+    <p>Intel Core i5 12400F ( 6 Cores / 12 Threads )</p>
+    <p>RAM: 16GB DDR4 3200MHz​ RGB  </p>
+    <p>M.2: 1TB PCIE </p>
+    <p>MB:  H610M </p>
+    <p>GPU: Colorful GTX1650 4GB</p>
+    <p>Power Supply: Acegeek 400W</p>
+    <p>Case: darkFlash A290</p>
+</td>
+</tr>
+</tr>
+<td>
+    <img src="img/3050.jpg" alt="">
+    <br>Desktop Gaming / Design ( i5 12400F / Ram 16GB / M.2 PCIe 512 / RTX3050 6GB )
+</td>
+<td>
+    <p>Intel Core i5 12400F ( 6 Cores / 12 Threads )</p>
+    <p>RAM: 16GB DDR4 3200MHz​ RGB  </p>
+    <p>M.2: 1TB PCIE </p>
+    <p>MB:  H610M </p>
+    <p>GPU: Colorful GTX3050 6GB</p>
+    <p>Power Supply: Acegeek 400W</p>
+    <p>Case: darkFlash A290</p>
+</td>
+</tr>
+</tr>
+<td>
+    <img src="img/4060.jpg" alt="">
+    <br>Desktop Gaming / Design ( i7 14700F / Ram 16GB / M.2 PCIe 1TB / RTX4060 8GB)
+</td>
+<td>
+    <p>CPU: Intel Core  i7 14700F ( 20 Cores / 28 Threads @ 5.40GHz )</p>
+    <p>CPU FAN: Jonsbo CR1000 Pro V2 ARGB</p>
+    <p>RAM: 16GB DDR4 3200MHz​ RGB  </p>
+    <p>M.2: 1TB PCIE </p>
+    <p>MB:  MSI B760M-A WiFi </p> 
+    <p>GPU: Colorful RTX4060 Ultra W OC 8GB </p>
+    <p>Power Supply: Aigo GP650W </p>
+    <p>Case: Acegeek A370 + Fan 12cm x 4pcs</p>
+</td>
+</tr>
+</tr>
+<td>
+    <img src="img/4070.jpg" alt="">
+    <br>Desktop Gaming / Design ( i7 14700F / Ram 32GB / M.2 PCIe 1TB 4.0 / Colorful RTX 4070Ti Super 16GB NB EX-V )
+</td>
+<td>
+    <p>CPU: Intel Core  i7 14700F ( 20 Cores / 28 Threads @ 5.40GHz )</p>
+    <p>CPU FAN: Deepcool AG500ARGB</p>
+    <p>RAM: Ram XPG LANCER RGB DDR5 32GB Black( 32GB DDR5 / 6000MHZ )  </p>
+    <p>M.2: M2 Crucial P3 Plus 1TB Gen 4 (Read 5000MB/s)  </p>
+    <p>MB:  Asus TUF B760-PLUS D5 WIF </p> 
+    <p>GPU: Colorful RTX 4070Ti Super 16GB NB EX-V </p>
+    <p>Power Supply: XPG KYPER 850W GOLD ATX3.0</p>
+    <p>Case: Acegeek A370 + Fan 12cm x 4pcs</p>
+</td>
+</tr>
+</tr>
+<td>
+    <img src="img/4080.jpg" alt="">
+    <br>Desktop Gaming / Design ( i7 14700F / Ram 32GB / M.2 PCIe 4.0 1TB / ROG Strix RTX4080 Super OC White 16GB )
+</td>
+<td>
+    <p>CPU: Intel Core  i7 14700F ( 20 Cores / 28 Threads @ 5.40GHz )</p>
+    <p>CPU FAN: Liquid Jungle Astrabeat DGT 360mm White</p>
+    <p>RAM: Ram XPG LANCER RGB DDR5 32GB Black( 32GB DDR5 / 6000MHZ )  </p>
+    <p>M.2: M.2 PCIe 4.0 Legend 960 1TB 7400MB/s  </p>
+    <p>MB: Asus ROG Strix B760-A WIFI 6 </p> 
+    <p>GPU: Asus ROG Strix RTX4080 Super OC White 16GB  </p>
+    <p>Power Supply: Aigo ES1250 White ( 1200W / 80 Plus Gold / ATX 3.0 )</p>
+    <p>Case: Acegeek R425 Mercury White + Fan 12cm x 7pcs</p>
+</td>
+</tr>
+</tr>
+<td>
+    <img src="img/4090.jpg" alt="">
+    <br>Desktop Gaming / Design ( i7 14700KF / Ram 32GB / M.2 PCIe 4.0 1TB / Asus ROG Strix RTX4090 OC 24GB )
+</td>
+<td>
+    <p>CPU: Intel Core  i7 14700F ( 20 Cores / 28 Threads @ 5.40GHz )</p>
+    <p>CPU FAN: Liquid Cooler darkFlash DC360 </p>
+    <p>RAM: 32GB DDR4 3200MHz RGB  </p>
+    <p>M.2: M.2 PCIe 4.0 Legend 960 1TB 7400MB/s  </p>
+    <p>MB: Asus ROG Strix Z790-F Gaming Wifi II </p> 
+    <p>GPU: Asus ROG Strix RTX4090 OC 24GB </p>
+    <p>Power Supply: XPG Corector II 1200W 80Plus Gold</p>
+    <p>Case: darkFlash DLX4000 Mesh + Fan 12cm x 4pcs</p>
+</td>
+</tr> 
+        </table>
+        <img src="img/Free Delivery 1.jpg" style="width: 100%;">
+
+        <div class="wrapper">
+            <div class="item item1">
+                <img src="img/apple.png" width="200px" height="100px">
+            </div>
+            <div class="item item2">
+                <img src="img/Dell.png" width="200px" height="100px">
+            </div>
+            <div class="item item3">
+                <img src="img/Razer.png" width="200px" height="100px">
+            </div>
+            <div class="item item4">
+                <img src="img/msi.png" width="200px" height="100px">
+            </div>
+            <div class="item item5">
+                <img src="img/gigabyte.png" width="200px" height="100px">
+            </div>
+            <div class="item item6">
+                <img src="img/rog.png" width="200px" height="100px">
+            </div>
+        </div>
+
+</body>
+</html>
