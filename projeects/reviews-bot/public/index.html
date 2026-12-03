@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Review Bot</title>
+<style>
+:root{--bg:#faf9f6;--card:#fff;--ink:#1f1d1a;--mute:#6b665e;--line:#e4e0d8;--acc:#c4572b;--acc-ink:#fff;--bad:#b3261e;--mid:#a86a00;--good:#1e7a46;--code:#f3f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1917;--card:#242320;--ink:#ece8e0;--mute:#9b958a;--line:#3a3833;--acc:#e0764a;--acc-ink:#1a1917;--bad:#f2807a;--mid:#e3b04b;--good:#6fcf97;--code:#2c2a27}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 22px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,textarea,input[type=text],input[type=password]{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+button.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+button:disabled{opacity:.55;cursor:wait}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips button{font-size:13px;padding:6px 10px;color:var(--mute)}
+.keybox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px 14px}
+.small{font-size:13px;color:var(--mute);margin:6px 0 0}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.hero{display:flex;gap:16px;align-items:center}.score{font-size:44px;font-weight:700;line-height:1}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid currentColor}
+.Weak{color:var(--bad)}.Okay{color:var(--mid)}.Strong{color:var(--good)}
+.crit{display:grid;grid-template-columns:110px 1fr 34px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar{height:8px;background:var(--code);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.note{grid-column:2/4;color:var(--mute);font-size:13px;margin-top:-4px}
+h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:0 0 2px}ul{margin:6px 0 0;padding-left:20px}
+.strat{color:var(--mute);font-size:13px;margin-bottom:8px}
+pre{white-space:pre-wrap;word-wrap:break-word;background:var(--code);border-radius:10px;padding:12px;margin:8px 0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.err{color:var(--bad);margin-top:14px}.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Prompt Review Bot</h1>
+  <p class="sub">Paste any prompt. I’ll grade it, explain what’s weak, and write 4 stronger versions.</p>
+
+  <div class="keybox">
+    <label for="pv">AI provider</label>
+    <select id="pv"><option value="gemini">Google Gemini (free, no card)</option><option value="groq">Groq (free, fast)</option><option value="anthropic">Anthropic Claude (paid)</option></select>
+    <label for="k">Your API key</label>
+    <input id="k" type="password" autocomplete="off" placeholder="sk-ant-…">
+    <div class="chk"><input id="rm" type="checkbox"><label for="rm" style="margin:0;font-weight:400">Remember on this device</label></div>
+    <p class="small" id="hint"></p>
+  </div>
+
+  <label for="p">Your prompt</label>
+  <textarea id="p" maxlength="8000" placeholder="e.g. write a story about a dog"></textarea>
+  <label for="g">Goal or target AI (optional)</label>
+  <input id="g" type="text" maxlength="500" placeholder="e.g. a bedtime story for a 5-year-old">
+  <div class="chips" id="ex"></div>
+  <div class="row"><button class="primary" id="go">Review my prompt</button><span id="st" class="sub" style="margin:0"></span></div>
+  <div id="err" class="err hide"></div>
+  <div id="out"></div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var EX=["write a story about a dog","help me with my resume","explain python","Act as a senior marketing strategist. Write a 3-email welcome sequence for a SaaS tool aimed at freelance designers. Tone: friendly, concise. Each email under 120 words, with a subject line and one CTA."];
+EX.forEach(function(t){var b=document.createElement("button");b.textContent=t.length>34?t.slice(0,32)+"…":t;b.onclick=function(){$("p").value=t};$("ex").appendChild(b)});
+
+var PV={
+ gemini:{ph:"AIza…",hint:"Get a free key at aistudio.google.com/apikey (no card). On the free tier Google may use your prompts to improve its models, so don’t paste private text."},
+ groq:{ph:"gsk_…",hint:"Get a free key at console.groq.com/keys (no card). Free limits apply per day and per minute."},
+ anthropic:{ph:"sk-ant-…",hint:"Get a key at console.anthropic.com (needs paid credit). Reviews are billed to your account."}};
+var NOTE=" Your key is sent only with your review request, used once to call the provider, and never stored or logged on the server.";
+function kname(){return "prb_key_"+$("pv").value}
+function loadKey(){var p=PV[$("pv").value];$("k").placeholder=p.ph;$("hint").textContent=p.hint+NOTE;$("k").value="";$("rm").checked=false;
+ try{var v=localStorage.getItem(kname());if(v){$("rm").checked=true}else v=sessionStorage.getItem(kname());if(v)$("k").value=v}catch(e){}
+ try{localStorage.setItem("prb_provider",$("pv").value)}catch(e){}}
+try{var sp=localStorage.getItem("prb_provider");if(sp&&PV[sp])$("pv").value=sp}catch(e){}
+$("pv").onchange=loadKey;loadKey();
+function persist(k){try{localStorage.removeItem(kname());sessionStorage.removeItem(kname());(($("rm").checked)?localStorage:sessionStorage).setItem(kname(),k)}catch(e){}}
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fallback(t,done){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(a)}
+function render(r){
+  var o=$("out");o.textContent="";
+  var v=["Weak","Okay","Strong"].indexOf(r.verdict)>=0?r.verdict:(r.score<5?"Weak":r.score<8?"Okay":"Strong");
+  var c=el("div","card"),h=el("div","hero");h.appendChild(el("div","score "+v,r.score+"/10"));
+  var d=el("div");d.appendChild(el("span","badge "+v,v+" prompt"));d.appendChild(el("div","sub",r.summary||""));h.appendChild(d);c.appendChild(h);o.appendChild(c);
+  if(r.criteria&&r.criteria.length){var k=el("div","card");k.appendChild(el("h2",null,"Breakdown"));
+    r.criteria.forEach(function(x){var s=Math.max(0,Math.min(10,Number(x.score)||0)),row=el("div","crit");row.appendChild(el("div",null,x.name));
+      var bar=el("div","bar"),i=document.createElement("i");i.style.width=(s*10)+"%";bar.appendChild(i);row.appendChild(bar);row.appendChild(el("div",null,s+"/10"));row.appendChild(el("div","note",x.note||""));k.appendChild(row)});o.appendChild(k)}
+  if(r.problems&&r.problems.length){var p=el("div","card");p.appendChild(el("h2",null,"What’s weak"));var u=el("ul");r.problems.forEach(function(t){u.appendChild(el("li",null,t))});p.appendChild(u);o.appendChild(p)}
+  r.improved.forEach(function(m,n){var q=el("div","card");q.appendChild(el("h3",null,"Option "+(n+1)+" · "+(m.label||"")));q.appendChild(el("div","strat",m.strategy||""));q.appendChild(el("pre",null,m.prompt||""));
+    if(m.why)q.appendChild(el("div","sub",m.why));var cb=el("button",null,"Copy prompt");
+    cb.onclick=function(){var done=function(){cb.textContent="Copied";setTimeout(function(){cb.textContent="Copy prompt"},1500)};try{navigator.clipboard.writeText(m.prompt).then(done,function(){fallback(m.prompt,done)})}catch(e){fallback(m.prompt,done)}};
+    q.appendChild(cb);o.appendChild(q)});
+}
+
+var busy=false;
+$("go").onclick=async function(){
+  var err=$("err"),key=$("k").value.trim(),prompt=$("p").value.trim();err.classList.add("hide");
+  function fail(m){err.textContent=m;err.classList.remove("hide")}
+  if(!key)return fail("Enter your API key.");
+  if(!prompt)return fail("Paste a prompt first.");
+  if(busy)return;busy=true;$("go").disabled=true;$("st").textContent="Reviewing…";
+  try{
+    var res=await fetch("/api/review",{method:"POST",headers:{"content-type":"application/json","x-api-key":key},body:JSON.stringify({provider:$("pv").value,prompt:prompt,goal:$("g").value.trim()})});
+    var data=await res.json().catch(function(){return{}});
+    if(!res.ok)throw new Error(data.error||"Request failed ("+res.status+")");
+    persist(key);render(data);
+  }catch(e){fail(e.message||"Something went wrong.")}
+  finally{busy=false;$("go").disabled=false;$("st").textContent=""}
+};
+})();
+</script>
+</body>
+</html>
